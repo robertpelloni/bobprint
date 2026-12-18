@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CUPS builds with its configure/CMake flow (CUPS 2.x: `./configure && make`; provision Avahi/dbus dev packages or disable them explicitly); Ghostscript is configure + make; Gutenprint is autotools and builds against the built CUPS.
+
+## Build order (against the pinned references)
+1. `libs/cups` first (Gutenprint's drivers register into it). 2. `libs/ghostscript` (`./configure && make` — the rendering engine CUPS filters call). 3. `libs/gutenprint` last (`./configure && make`, against the built CUPS + Ghostscript). Gutenprint is pinned at its canonical SourceForge git (the gimp-print project).
+
+## Entry points
+Per project in-tree defaults as above; CUPS runs from its build tree or a scratch prefix for verification — never install over a system CUPS on a fleet machine.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each project's own tests green (CUPS' test suite, Ghostscript's examples). 3. Print-to-file pipeline: a reference document through the built CUPS with a Gutenprint driver into a file backend, rendered by the built Ghostscript — the output file's properties (pages, dimensions, no errors in the CUPS log) are the evidence. No physical printing in verification.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
