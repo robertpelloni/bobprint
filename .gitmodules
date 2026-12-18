@@ -1,0 +1,9 @@
+[submodule "libs/cups"]
+	path = libs/cups
+	url = https://github.com/OpenPrinting/cups.git
+[submodule "libs/ghostscript"]
+	path = libs/ghostscript
+	url = https://github.com/ArtifexSoftware/ghostpdl.git
+[submodule "libs/gutenprint"]
+	path = libs/gutenprint
+	url = https://git.code.sf.net/p/gimp-print/source
