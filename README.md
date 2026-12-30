@@ -1,24 +1,33 @@
 # bobprint
 
-**bobprint — the printing category library** of the b[lib] family.
+**BDK category library — printing.** One category library per domain: the domain's major libraries, held as pinned reference submodules, to be combined into a unified library under the BDK program.
 
-Status: **STAGING (2026-12-18)** — repository created and reference submodules
-pinned under Robert's Dec 18, 2026 direction. No combining work has been
-done; it follows the stabilization gate (library/tooling/language first).
+## Status — Dec 29, 2026
 
-One category library per domain, each combining that category's major
-libraries as pinned reference submodules — these become "the libs for the
-other software eventually": the standard library layer the rest of the stack
-(btk/bobui, blang, bobwm, bobos) builds on. Registry:
-`~/workspace/explorer-os-split/SPLIT-REGISTRY.md`, §8. Build instructions:
-[BUILDER-PROMPT.md](BUILDER-PROMPT.md).
+**Staging: COMPLETE** (Dec 18, 2026). This repository is a pinned reference collection — the domain's major libraries held as git submodules at live-verified pins (table below). Combining them into a unified library is the long-term BDK program; no combining work has been run.
 
-## Reference submodules (`libs/`)
+**Build state: PARKED by Robert's standing ruling.** The BDK build is parked — the pinned-submodule structure is intact and held for the build when Robert authorizes it. Parked is not abandoned, and nothing in this repository is under active development.
+
+**Program:** BDK (Bob Development Kit), the library family of United Beats Technology Company (United Beats LLC). In the boblibs architecture spec (Dec 22, 2026), this collection is a Stratum-1 reference shelf. Program record: the BDK split registry, held by the BDK hub lane.
+
+## Scope
+
+The printing stack: spooling, drivers, and rendering for print.
+
+## Reference submodules (3)
 
 | Path | Source | Pin |
 |---|---|---|
-| libs/cups | OpenPrinting/cups | 3005f7a9871f671be5f7918672238d49dac35b69 |
-| libs/ghostscript | ArtifexSoftware/ghostpdl | 78c140296f2674d3b1c43d9e3dbd3ffa9ac40434 |
+| libs/cups | https://github.com/OpenPrinting/cups.git | 3005f7a9871f671be5f7918672238d49dac35b69 |
+| libs/ghostscript | https://github.com/ArtifexSoftware/ghostpdl.git | 78c140296f2674d3b1c43d9e3dbd3ffa9ac40434 |
 | libs/gutenprint | https://git.code.sf.net/p/gimp-print/source | 63d1118fc2d95010a29bc42c21dc4ebe121d49f7 |
 
-Boundary (registry §8.7): Gutenprint is printer DRIVERS, which would otherwise touch bobdriver — print-specific driver work lives here with the print stack (CUPS spooling, Ghostscript rendering), general device access stays in bobdriver. Gutenprint has no GitHub home; pinned at its canonical SourceForge git (the gimp-print project).
+Pins were live-verified at staging (Dec 18, 2026) and are read back from this repository's live tree for this rewrite. A pin is the version: a bump is a pin change, verified the same way.
+
+## Build instructions
+
+See [BUILDER-PROMPT.md](BUILDER-PROMPT.md). No build has been run; the parked state above governs.
+
+## License
+
+No LICENSE file in this repository as of Dec 29, 2026. Each pinned upstream carries its own license in its own tree; any combination built from this shelf inherits the strictest license among its members.
